@@ -1,8 +1,19 @@
+<script>
+;(function (theme) {
+  if (theme === 'dark') {
+    document.documentElement.classList.add('dark-theme')
+    document.documentElement.setAttribute('data-pf-theme', 'dark')
+  }
+})((function () { try { return localStorage.getItem('theme') } catch (e) {} })() ||
+  (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches && 'dark'))
+</script>
+
 <link rel="icon" type="image/png" href="{{uiRootPath}}/img/favicon.png">
 
 <link rel="stylesheet" href="{{uiRootPath}}/css/vendor/highlightjs/railscasts.min.css">
+<link rel="stylesheet" href="{{uiRootPath}}/css/assertj-theme.css">
+<link rel="stylesheet" href="{{uiRootPath}}/css/assertj-docs.css">
+<link rel="stylesheet" href="{{uiRootPath}}/css/assertj-home.css">
 
-<link rel="preload" as="style" href="{{uiRootPath}}/css/site-extra.css">
-<link rel="stylesheet" href="{{uiRootPath}}/css/site-extra.css">
-
-<meta name="theme-color" content="#e7ce8e">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1f23" media="(prefers-color-scheme: dark)">
