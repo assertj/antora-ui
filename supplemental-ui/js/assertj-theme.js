@@ -1,20 +1,30 @@
 ;(function () {
   'use strict'
 
-  var control = document.getElementById('switch-theme-checkbox')
-  if (!control) return
-  control.checked = document.documentElement.classList.contains('dark-theme')
-  control.parentElement.classList.toggle('active', control.checked)
-  control.addEventListener('change', function () {
-    var dark = this.checked
-    var theme = dark ? 'dark' : 'light'
-    document.documentElement.classList.toggle('dark-theme', dark)
+  var THEMES = ['light', 'dark', 'yellow']
+  var root = document.documentElement
+  var BAR_COLORS = { yellow: '#e3c56e', light: '#ffffff', dark: '#1b1f23' }
+
+  function applyTheme (theme) {
+    root.setAttribute('data-theme', theme)
+    root.classList.toggle('dark-theme', theme === 'dark')
+    root.classList.toggle('yellow-theme', theme === 'yellow')
     // Pagefind only switches to its dark palette with this attribute
-    if (dark) document.documentElement.setAttribute('data-pf-theme', 'dark')
-    else document.documentElement.removeAttribute('data-pf-theme')
-    this.parentElement.classList.toggle('active', dark)
-    try {
-      window.localStorage && window.localStorage.setItem('theme', theme)
-    } catch (e) {}
+    if (theme === 'dark') root.setAttribute('data-pf-theme', 'dark')
+    else root.removeAttribute('data-pf-theme')
+    var meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.content = BAR_COLORS[theme]
+  }
+
+  var inputs = document.querySelectorAll('.theme-switcher input[name="theme"]')
+  Array.prototype.forEach.call(inputs, function (input) {
+    input.checked = input.value === (root.getAttribute('data-theme') || 'yellow')
+    input.addEventListener('change', function () {
+      if (!this.checked || THEMES.indexOf(this.value) < 0) return
+      applyTheme(this.value)
+      try {
+        window.localStorage && window.localStorage.setItem('theme', this.value)
+      } catch (e) {}
+    })
   })
 })()

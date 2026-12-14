@@ -11,6 +11,7 @@
   --aj-doc-text: #24292f;
   --aj-code-inline-background: #f3f1ea;
   --aj-code-inline-color: #3f2f00;
+  --aj-toolbar-background: var(--aj-navbar-background);
 }
 
 html.dark-theme {
@@ -20,6 +21,16 @@ html.dark-theme {
   --aj-doc-text: #bbbcbe;
   --aj-code-inline-background: #2a2e33;
   --aj-code-inline-color: #f0d68c;
+}
+
+html.yellow-theme {
+  --aj-nav-background: #faf1d6;
+  --aj-nav-link-color: #4a3f27;
+  --aj-nav-hover-background: rgba(92, 67, 0, 0.07);
+  --aj-doc-text: #2b2414;
+  --aj-code-inline-background: #f4e6b6;
+  --aj-code-inline-color: #3f2f00;
+  --aj-toolbar-background: rgba(253, 248, 233, 0.9);
 }
 
 /* ------------------------------------------------------------------ */
@@ -217,7 +228,7 @@ html.dark-theme {
 
 .toolbar {
   color: var(--aj-muted);
-  background: var(--aj-navbar-background);
+  background: var(--aj-toolbar-background);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   backdrop-filter: saturate(180%) blur(12px);
   box-shadow: 0 1px 0 var(--aj-border);

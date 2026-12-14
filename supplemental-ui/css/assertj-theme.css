@@ -38,6 +38,8 @@
   --aj-code-background: #16181b;
   --aj-code-font-color: #e6e3da;
   --aj-footer-background: var(--aj-surface-alt);
+  --aj-navbar-border: var(--aj-border);
+  --aj-navbar-hover: var(--aj-gold-strong);
 }
 
 html.dark-theme {
@@ -64,6 +66,38 @@ html.dark-theme {
     radial-gradient(1200px 400px at 85% -10%, rgba(227, 197, 110, 0.12), transparent 60%),
     linear-gradient(180deg, #1f2327 0%, #1b1f23 100%);
   --aj-code-background: #111315;
+}
+
+/*
+ * Yellow theme: the AssertJ yellow as main color. Gold header on warm ivory pages, ink text and
+ * bronze accents so that contrast stays comfortable.
+ */
+html.yellow-theme {
+  color-scheme: light;
+  --aj-text: #2b2414;
+  --aj-heading: #1c170b;
+  --aj-link: #8a5700;
+  --aj-link-hover: #5c3a00;
+  --aj-background: #fdf8e9;
+  --aj-gold-strong: #b08a1a;
+  --aj-gold-soft: #f5e4ad;
+  --aj-gold-text: #5c4300;
+  --aj-muted: #6e6248;
+  --aj-surface: #fffcf3;
+  --aj-surface-alt: #f8eed0;
+  --aj-border: #eddfb4;
+  --aj-border-strong: #dcc584;
+  --aj-shadow: 0 1px 2px rgba(92, 67, 0, 0.06), 0 2px 8px rgba(92, 67, 0, 0.05);
+  --aj-shadow-hover: 0 12px 32px rgba(92, 67, 0, 0.14);
+  --aj-focus-ring: 0 0 0 3px rgba(22, 24, 27, 0.22);
+  --aj-navbar-background: rgba(227, 197, 110, 0.94);
+  --aj-navbar-border: rgba(122, 90, 0, 0.22);
+  --aj-navbar-hover: #6b4800;
+  --aj-menu-shadow: 0 12px 32px rgba(92, 67, 0, 0.18);
+  --aj-hero-background:
+    radial-gradient(1200px 400px at 85% -10%, rgba(227, 197, 110, 0.6), transparent 60%),
+    linear-gradient(180deg, #faefc8 0%, #fdf8e9 100%);
+  --aj-footer-background: #f6e9bf;
 }
 
 /* ------------------------------------------------------------------ */
@@ -93,7 +127,7 @@ body {
   background: var(--aj-navbar-background);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   backdrop-filter: saturate(180%) blur(12px);
-  border-bottom: 1px solid var(--aj-border);
+  border-bottom: 1px solid var(--aj-navbar-border);
 }
 
 .navbar-brand {
@@ -151,7 +185,7 @@ body {
 
 .navbar-menu a.navbar-item:hover,
 .navbar-menu .navbar-link:hover {
-  color: var(--aj-gold-strong);
+  color: var(--aj-navbar-hover);
   background: transparent;
 }
 
@@ -203,7 +237,7 @@ body {
   .navbar-end > a.navbar-item:hover,
   .navbar-end .navbar-link:hover,
   .navbar-end .navbar-item.has-dropdown:hover .navbar-link {
-    color: var(--aj-gold-strong);
+    color: var(--aj-navbar-hover);
     background: transparent;
   }
 
@@ -276,9 +310,9 @@ body {
   font-family: var(--aj-monospace-font-family);
 }
 
-/* Search modal */
+/* Search modal: Pagefind declares its variables on :root, hence the html:root selector */
 
-html {
+html:root {
   --pf-outline-focus: var(--aj-gold-strong);
   --pf-mark: var(--aj-text);
   --pf-font: var(--aj-font-family);
@@ -296,24 +330,94 @@ html.dark-theme {
   --pf-text-muted: var(--aj-muted);
 }
 
-/* Theme toggle */
+html.yellow-theme {
+  --pf-modal-backdrop: rgba(43, 36, 20, 0.35);
+  --pf-skeleton: var(--aj-surface-alt);
+  --pf-skeleton-shine: var(--aj-surface);
+  --pf-mark: var(--aj-heading);
+  --pf-background: var(--aj-surface);
+  --pf-border: var(--aj-border);
+  --pf-border-focus: var(--aj-border-strong);
+  --pf-hover: var(--aj-surface-alt);
+  --pf-text: var(--aj-text);
+  --pf-text-secondary: var(--aj-muted);
+  --pf-text-muted: var(--aj-muted);
+}
 
-.theme-toggler {
+html.yellow-theme #search-field pagefind-modal-trigger {
+  --pf-background: rgba(255, 252, 243, 0.7);
+  --pf-border: rgba(122, 90, 0, 0.25);
+  --pf-border-focus: var(--aj-ink);
+  --pf-hover: var(--aj-surface);
+  --pf-text-muted: #5e5131;
+  --pf-text-secondary: #5e5131;
+}
+
+/* Theme switch: yellow, light, dark */
+
+.theme-switcher {
+  --aj-switch-size: 22px;
   position: relative;
-  display: inline-block;
+  display: inline-flex;
   flex: none;
   align-self: center;
-  width: 44px;
-  height: 24px;
+  padding: 2px;
   margin: 0 1.25rem 0 0.5rem;
   background: var(--aj-surface-alt);
   border: 1px solid var(--aj-border-strong);
   border-radius: 999px;
-  cursor: pointer;
   transition: background-color 0.25s, border-color 0.25s;
 }
 
-.theme-toggler input {
+/* sliding thumb behind the selected option */
+.theme-switcher::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: var(--aj-switch-size);
+  height: var(--aj-switch-size);
+  background: var(--aj-gold);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, background-color 0.25s;
+}
+
+html[data-theme="light"] .theme-switcher::before {
+  transform: translateX(var(--aj-switch-size));
+}
+
+html[data-theme="dark"] .theme-switcher::before {
+  transform: translateX(calc(2 * var(--aj-switch-size)));
+  background: #f2f2f2;
+}
+
+html[data-theme="yellow"] .theme-switcher::before {
+  background: var(--aj-ink);
+}
+
+.theme-switcher:focus-within {
+  box-shadow: var(--aj-focus-ring);
+}
+
+.theme-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--aj-switch-size);
+  height: var(--aj-switch-size);
+  color: var(--aj-muted);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.theme-option:hover {
+  color: var(--aj-heading);
+}
+
+.theme-option input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -323,54 +427,24 @@ html.dark-theme {
   cursor: pointer;
 }
 
-.theme-toggler:focus-within {
-  box-shadow: var(--aj-focus-ring);
-}
-
-.theme-toggler span.icon {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  color: var(--aj-ink);
-  background: var(--aj-gold);
-  border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  transition: left 0.25s ease, background-color 0.25s;
+.theme-option svg {
+  width: 12px;
+  height: 12px;
   pointer-events: none;
 }
 
-.theme-toggler span.icon svg {
-  width: 11px;
-  height: 11px;
-}
-
-.theme-toggler .moon {
-  display: none;
-}
-
-.theme-toggler.active span.icon {
-  left: 22px;
+.theme-option:has(input:checked) {
   color: var(--aj-ink);
-  background: #f2f2f2;
 }
 
-.theme-toggler.active span.icon .sun {
-  display: none;
-}
-
-.theme-toggler.active span.icon .moon {
-  display: block;
+html[data-theme="yellow"] .theme-option:has(input:checked) {
+  color: var(--aj-gold);
 }
 
 @media screen and (max-width: 1023.5px) {
   .navbar-brand {
     height: 100%;
-    padding-right: 4.5rem;
+    padding-right: 6.5rem;
   }
 
   .navbar-brand .navbar-item.search {
@@ -396,9 +470,9 @@ html.dark-theme {
     padding-left: 1rem;
   }
 
-  .theme-toggler {
+  .theme-switcher {
     position: absolute;
-    top: calc((var(--aj-navbar-height) - 24px) / 2);
+    top: calc((var(--aj-navbar-height) - 28px) / 2);
     right: 1rem;
     margin: 0;
   }

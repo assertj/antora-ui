@@ -1,11 +1,19 @@
 <script>
 ;(function (theme) {
+  var root = document.documentElement
+  root.setAttribute('data-theme', theme)
   if (theme === 'dark') {
-    document.documentElement.classList.add('dark-theme')
-    document.documentElement.setAttribute('data-pf-theme', 'dark')
+    root.classList.add('dark-theme')
+    root.setAttribute('data-pf-theme', 'dark')
+  } else if (theme === 'yellow') {
+    root.classList.add('yellow-theme')
   }
-})((function () { try { return localStorage.getItem('theme') } catch (e) {} })() ||
-  (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches && 'dark'))
+})((function () {
+  var theme
+  try { theme = localStorage.getItem('theme') } catch (e) {}
+  if (theme === 'light' || theme === 'dark' || theme === 'yellow') return theme
+  return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'yellow'
+})())
 </script>
 
 <link rel="icon" type="image/png" href="{{uiRootPath}}/img/favicon.png">
@@ -15,5 +23,10 @@
 <link rel="stylesheet" href="{{uiRootPath}}/css/assertj-docs.css">
 <link rel="stylesheet" href="{{uiRootPath}}/css/assertj-home.css">
 
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1f23" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e3c56e">
+<script>
+;(function (meta) {
+  var colors = { yellow: '#e3c56e', light: '#ffffff', dark: '#1b1f23' }
+  meta.content = colors[document.documentElement.getAttribute('data-theme')] || colors.yellow
+})(document.querySelector('meta[name="theme-color"]'))
+</script>
