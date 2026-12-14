@@ -52,7 +52,15 @@
   {{#unless (eq ./name @root.page.component.name)}}
   <a href="{{{relativize ./url}}}" class="project-card">
     <div class="project-card-head">
+      {{#with (moduleIcon ./name)}}
+      {{#if ./mono}}
+      <span class="project-badge project-icon" aria-hidden="true"><span class="project-icon-mono" style="-webkit-mask-image: url('{{{@root.uiRootPath}}}/{{./file}}'); mask-image: url('{{{@root.uiRootPath}}}/{{./file}}')"></span></span>
+      {{else}}
+      <span class="project-badge project-icon" aria-hidden="true"><img src="{{{@root.uiRootPath}}}/{{./file}}" alt=""></span>
+      {{/if}}
+      {{else}}
       <span class="project-badge" aria-hidden="true">{{moduleBadge ./title}}</span>
+      {{/with}}
       <h3>{{{./title}}}</h3>
     </div>
     {{!-- description: page-<component name> attribute of the home page --}}
