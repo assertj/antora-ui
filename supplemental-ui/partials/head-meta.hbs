@@ -8,6 +8,9 @@
   } else if (theme === 'yellow') {
     root.classList.add('yellow-theme')
   }
+  try {
+    if (localStorage.getItem('sidebar') === 'collapsed') root.classList.add('nav-collapsed')
+  } catch (e) {}
 })((function () {
   var theme
   try { theme = localStorage.getItem('theme') } catch (e) {}

@@ -194,7 +194,133 @@ html.yellow-theme {
   border-left: 1px solid var(--aj-border);
 }
 
-/* Component / version switcher at the bottom of the sidebar */
+/* Collapse bar at the bottom of the sidebar (desktop only) */
+
+.nav-collapse {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  height: 2.5rem;
+  padding: 0 0.5rem;
+  background: var(--aj-nav-background);
+  border-top: 1px solid var(--aj-border);
+}
+
+.nav-collapse-toggle,
+.nav-rail-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--aj-muted);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.nav-collapse-toggle:hover,
+.nav-rail-toggle:hover,
+.nav-container.is-flyout .nav-rail-toggle {
+  color: var(--aj-heading);
+  background: var(--aj-nav-hover-background);
+}
+
+.nav-collapse-toggle:focus-visible,
+.nav-rail-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--aj-focus-ring);
+}
+
+.nav-collapse-toggle svg,
+.nav-rail-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.nav-rail-toggle {
+  display: none;
+}
+
+@media screen and (max-width: 1023.5px) {
+  .nav-panel-menu {
+    height: 100%;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .nav-collapse {
+    display: flex;
+  }
+
+  html.nav-animate .nav-container {
+    transition: width 0.2s ease;
+  }
+
+  /* collapsed: a narrow rail with a menu button on top and the expand button at the bottom */
+  html.nav-collapsed .nav-container.is-collapsible {
+    width: 3.25rem;
+  }
+
+  html.nav-collapsed .is-collapsible .nav {
+    z-index: 3;
+  }
+
+  html.nav-collapsed .is-collapsible .nav-rail-toggle {
+    display: flex;
+    margin: 0.75rem auto 0;
+  }
+
+  html.nav-collapsed .is-collapsible .nav-collapse {
+    justify-content: center;
+    margin-top: auto;
+    padding: 0;
+  }
+
+  html.nav-collapsed .is-collapsible .nav-collapse-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  /* the menu is shown as a flyout next to the rail */
+  html.nav-collapsed .is-collapsible .nav-panel-menu {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    width: 15rem;
+    height: auto;
+    background: var(--aj-nav-background);
+    border-right: 1px solid var(--aj-border);
+    box-shadow: var(--aj-menu-shadow);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-0.5rem);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
+  }
+
+  html.nav-collapsed .nav-container.is-collapsible.is-flyout .nav-panel-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.nav-animate .nav-container,
+  html.nav-collapsed .is-collapsible .nav-panel-menu,
+  .nav-collapse-toggle svg {
+    transition: none;
+  }
+}
+
+/* Module / version explorer, kept for pages without navigation (e.g. 404) */
 
 .nav-panel-explore .context {
   color: var(--aj-muted);
