@@ -1,0 +1,22 @@
+{{#unless (eq page.attributes.pagination undefined)}}
+{{#if (or page.previous page.next)}}
+<nav class="pagination" aria-label="Pagination">
+  {{#if (ne page.attributes.pagination 'next')}}
+  {{#with page.previous}}
+  <a class="pagination-link prev" href="{{{relativize ./url}}}">
+    <span class="pagination-label">Previous</span>
+    <span class="pagination-title">{{{./content}}}</span>
+  </a>
+  {{/with}}
+  {{/if}}
+  {{#if (ne page.attributes.pagination 'prev')}}
+  {{#with page.next}}
+  <a class="pagination-link next" href="{{{relativize ./url}}}">
+    <span class="pagination-label">Next</span>
+    <span class="pagination-title">{{{./content}}}</span>
+  </a>
+  {{/with}}
+  {{/if}}
+</nav>
+{{/if}}
+{{/unless}}
