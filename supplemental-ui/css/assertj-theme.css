@@ -69,7 +69,7 @@ html.dark-theme {
 }
 
 /*
- * Yellow theme: the AssertJ yellow as main color. Gold header on warm ivory pages, ink text and
+ * AssertJ theme ("yellow" in the code): the AssertJ yellow as main color. Gold header on warm ivory pages, ink text and
  * bronze accents so that contrast stays comfortable.
  */
 html.yellow-theme {
@@ -353,7 +353,7 @@ html.yellow-theme #search-field pagefind-modal-trigger {
   --pf-text-secondary: #5e5131;
 }
 
-/* Theme switch: yellow, light, dark */
+/* Theme switch: AssertJ, light, dark */
 
 .theme-switcher {
   --aj-switch-size: 22px;
@@ -431,6 +431,11 @@ html[data-theme="yellow"] .theme-switcher::before {
   width: 12px;
   height: 12px;
   pointer-events: none;
+}
+
+/* half a pixel per viewBox unit, keeps the letters crisp */
+.theme-option svg.logo {
+  height: 15px;
 }
 
 .theme-option:has(input:checked) {
