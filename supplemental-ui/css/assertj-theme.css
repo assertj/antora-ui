@@ -353,7 +353,7 @@ html.yellow-theme #search-field pagefind-modal-trigger {
   --pf-text-secondary: #5e5131;
 }
 
-/* Theme switch: AssertJ, light, dark */
+/* Theme switch: light, AssertJ, dark */
 
 .theme-switcher {
   --aj-switch-size: 22px;
@@ -383,16 +383,13 @@ html.yellow-theme #search-field pagefind-modal-trigger {
   transition: transform 0.25s ease, background-color 0.25s;
 }
 
-html[data-theme="light"] .theme-switcher::before {
-  transform: translateX(var(--aj-switch-size));
-}
-
 html[data-theme="dark"] .theme-switcher::before {
   transform: translateX(calc(2 * var(--aj-switch-size)));
   background: #f2f2f2;
 }
 
 html[data-theme="yellow"] .theme-switcher::before {
+  transform: translateX(var(--aj-switch-size));
   background: var(--aj-ink);
 }
 
