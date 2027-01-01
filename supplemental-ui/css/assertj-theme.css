@@ -241,6 +241,10 @@ body {
     background: transparent;
   }
 
+  .community-menu:focus-within .navbar-dropdown {
+    display: block;
+  }
+
   .navbar-dropdown {
     width: 230px;
     min-width: 0;
